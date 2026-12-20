@@ -1,7 +1,7 @@
 # Robust Chat — format & output specification
 
 This one spec is implemented **twice** — once in JavaScript (Obsidian) and once in
-Python (mkdocs-material). Both parsers MUST produce the same HTML scaffolding so the
+Python (MkDocs). Both parsers MUST produce the same HTML scaffolding so the
 one shared stylesheet (`chat.css`) and the one shared runtime (`chat.js`) render and
 behave identically in both ecosystems. The only thing that legitimately differs between
 the two is how the *inner message markdown* is turned into HTML, because each platform

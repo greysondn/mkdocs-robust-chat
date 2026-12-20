@@ -12,7 +12,7 @@ Please don't. You're welcome to fork it, though - it's MIT for a reason. Just do
 
 # mkdocs-robust-chat
 
-Render ` ```chat ` code blocks as modern chat threads in **mkdocs-material** — system
+Render ` ```chat ` code blocks as modern chat threads in **MkDocs** — system
 messages, foldable thoughts and tool calls, rich attachment tiles, timezone-aware dates,
 and a collapsible per-message commentary column.
 
@@ -92,7 +92,8 @@ plugins:
   - robust-chat            # optional — global_config + asset copy only
 ```
 
-> **Already using `pymdownx.superfences`?** mkdocs-material enables it by default. Don't add
+> **Already using `pymdownx.superfences`?** Many setups enable it already (for example a theme's
+> recommended config, or a Mermaid fence). Don't add
 > a second `pymdownx.superfences:` entry — add the `custom_fences:` list **under your
 > existing one** (merge, don't duplicate).
 
@@ -142,6 +143,26 @@ plugins:
 
 If you skip the plugin entirely, chat blocks still render — you just won't have
 `global_config`, and you'll copy the assets yourself.
+
+---
+
+## 5. Theming and page changes
+
+The chat draws everything from CSS variables on `.rc-chat`: `--rc-bg`, `--rc-bg-alt`,
+`--rc-border`, `--rc-fg`, `--rc-fg-muted`, `--rc-accent`, `--rc-radius`, `--rc-radius-sm`,
+`--rc-gap`, `--rc-commentary-width` and `--rc-avatar`. Without a theme, they default to a plain
+light palette. A theme or your own `extra_css` themes the chat by setting them, for example:
+
+```css
+:root .rc-chat {
+  --rc-bg-alt: var(--my-surface);
+  --rc-fg: var(--my-text);
+}
+```
+
+If your site swaps page content without reloading (instant navigation), either call
+`window.robustChat.enhance()` after each swap, or dispatch a `robustchat:refresh` event on the
+`document`. Both are safe to repeat.
 
 ---
 
