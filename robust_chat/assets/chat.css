@@ -1,16 +1,18 @@
 /* Robust Chat — shared stylesheet.
-   Identical file ships in both the Obsidian plugin and the mkdocs-material plugin.
-   Colors inherit the host theme (Obsidian vars first, Material vars next, then a
-   hard fallback) so the block blends into whatever site/vault it lives in. */
+   Identical file ships in both the Obsidian plugin and the mkdocs plugin.
+   Every color and size comes from the --rc-* variables below. Obsidian's own
+   variables fill them when present, otherwise a plain light default does. A
+   MkDocs theme (or a site's extra_css) themes the chat by setting --rc-* on
+   .rc-chat; it needs no other knowledge of this file. */
 
 .rc-chat {
-  /* theme bridge: Obsidian  ->  Material  ->  literal fallback */
-  --rc-bg:        var(--background-primary,            var(--md-default-bg-color, #ffffff));
-  --rc-bg-alt:    var(--background-secondary,          var(--md-code-bg-color, #f4f4f5));
-  --rc-border:    var(--background-modifier-border,    var(--md-default-fg-color--lightest, #e2e2e6));
-  --rc-fg:        var(--text-normal,                   var(--md-default-fg-color, #1b1b1f));
-  --rc-fg-muted:  var(--text-muted,                    var(--md-default-fg-color--light, #6b6b70));
-  --rc-accent:    var(--interactive-accent,            var(--md-accent-fg-color, #4a7dff));
+  /* defaults: Obsidian's variables when present, else a plain light palette */
+  --rc-bg:        var(--background-primary,            #ffffff);
+  --rc-bg-alt:    var(--background-secondary,          #f4f4f5);
+  --rc-border:    var(--background-modifier-border,    #e2e2e6);
+  --rc-fg:        var(--text-normal,                   #1b1b1f);
+  --rc-fg-muted:  var(--text-muted,                    #6b6b70);
+  --rc-accent:    var(--interactive-accent,            #4a7dff);
   --rc-radius:    16px;
   --rc-radius-sm: 8px;
   --rc-gap:       14px;

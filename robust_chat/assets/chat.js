@@ -1,8 +1,9 @@
 /* Robust Chat — shared runtime.
    Identical file ships in both plugins. Exposes window.robustChat.enhance(root),
-   which is idempotent and safe to call repeatedly. mkdocs calls it on DOMContentLoaded
-   (and on the material instant-nav event); the Obsidian plugin calls it on each rendered
-   block. Folding is native <details>, so this only handles timezone dates + the
+   which is idempotent and safe to call repeatedly. mkdocs calls it on DOMContentLoaded;
+   the Obsidian plugin calls it on each rendered block. A site that swaps page content
+   without reloading (instant navigation) can either call window.robustChat.enhance()
+   itself or dispatch a "robustchat:refresh" event on the document. Folding is native <details>, so this only handles timezone dates + the
    commentary column toggle. */
 (function () {
   "use strict";
@@ -86,9 +87,7 @@
     } else {
       enhance(document);
     }
-    // mkdocs-material instant navigation (if enabled) swaps content without reload
-    if (window.document$ && typeof window.document$.subscribe === "function") {
-      window.document$.subscribe(function () { enhance(document); });
-    }
+    // host-neutral hook for sites that swap content without reloading
+    document.addEventListener("robustchat:refresh", function () { enhance(document); });
   }
 })();
